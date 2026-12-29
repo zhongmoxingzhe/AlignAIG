@@ -63,8 +63,10 @@ def _expand_not_edges(g) -> tuple:
     num_edges = edge_index.shape[1]
 
     if hasattr(g, "edge_type") and num_edges > 0 and g.edge_type.numel() > 0:
-        edge_type = g.edge_type.squeeze()
-        inv_mask = (edge_type == 1)[:num_edges]
+        edge_type = g.edge_type.reshape(-1)
+        inv_mask = torch.zeros(num_edges, dtype=torch.bool)
+        usable = min(num_edges, edge_type.numel())
+        inv_mask[:usable] = edge_type[:usable] == 1
     else:
         inv_mask = torch.zeros(num_edges, dtype=torch.bool)
 
