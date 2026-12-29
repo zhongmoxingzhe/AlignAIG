@@ -1,0 +1,14 @@
+python pretrain.py \
+    --root_path ./data/openabcd \
+    --data_path ./data/openabcd/train.csv \
+    --pyg_path ./data/resyn27k_pt \
+    --verilog_path ./data/resyn27k_embeddings.npy \
+    --output_dir ./checkpoints/alignaig \
+    --num_train_epochs 3 \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 4 \
+    --evaluation_strategy "no" \
+    --save_strategy "no" \
+    --logging_steps 10 \
+    --learning_rate 1e-3 \
+    --weight_decay 0.01
